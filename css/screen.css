@@ -1,0 +1,201 @@
+/* Екран дітей: сцена 1920×1080, js/screen.js масштабує її під вікно */
+html, body { height: 100%; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--sky); }
+#stage > *, #garden > * { position: absolute; }
+#sky { inset: 0; background: var(--sky); }
+#skytint { inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+#stage[data-weather=storm] #skytint { background: #46398C; }
+#stage[data-weather=rain] #skytint { background: #8DA9CF; }
+#stage[data-weather=wind] #skytint { background: #A9D3DB; }
+#stage[data-weather=fog] #skytint { background: #B9BFD0; }
+#stage:not([data-weather=""]) #skytint { opacity: 1; }
+
+#sun { left: 40px; top: 30px; width: 270px; transition: transform 1.6s cubic-bezier(.3,1.4,.5,1), opacity 1s; }
+#stage:not([data-weather=""]) #sun { transform: translateY(330px) scale(.6); opacity: 0; }
+#stage[data-phase=final] #sun { transform: translate(170px,190px) scale(.8); z-index: 1; }
+.rays { animation: spin 40s linear infinite; }
+#softclouds svg { position: absolute; width: 230px; animation: drift 16s ease-in-out infinite alternate; }
+#softclouds { inset: 0; transition: opacity 1s; }
+#stage:not([data-weather=""]) #softclouds, #stage[data-phase=final] #softclouds { opacity: 0; }
+#hills { left: 0; top: 400px; width: 1920px; }
+#ground { left: 0; top: 700px; width: 1920px; }
+
+#rainbow { left: -15px; top: 95px; width: 1500px; }
+.arc { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; opacity: 0; transition: stroke-dashoffset 0s .6s, opacity .6s; }
+.bow .arc { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1.8s ease-out, opacity .2s; }
+
+#bank { left: 0; top: 0; width: 1920px; transform: translateY(-300px); opacity: 0; transition: transform 1.6s ease, opacity 1.2s; }
+#stage:not([data-weather=""]) #bank { transform: none; opacity: 1; }
+
+/* ---------- сад ---------- */
+#garden { inset: 0; transform-origin: 0 100%; transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
+#stage.wide #garden { transform: scale(.755); }
+#beds { inset: 0; isolation: isolate; }
+#shade { left: -100px; top: 400px; width: 2800px; height: 840px; background: var(--navy); -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); opacity: 0; transition: opacity 1.4s; }
+#stage:not([data-weather=""]) #shade { opacity: .22; }
+#stage[data-weather=fog] #shade { background: #E8EAF1; opacity: .12; }
+.bed { position: absolute; top: 640px; width: 450px; height: 420px; }
+.mound { position: absolute; left: 0; right: 0; top: 178px; height: 150px; border: 5px solid var(--navy); border-radius: 50% 50% 42px 42px / 60% 60% 42px 42px; background: #A8713F; }
+.sign { position: absolute; left: 50%; top: 268px; transform: translateX(-50%); padding: 4px 34px 8px; background: var(--white); border: 5px solid var(--navy); border-radius: 32px; font-size: 52px; font-weight: 900; line-height: 1.2; z-index: 5; }
+.sign::before, .sign::after { content: ""; position: absolute; top: 100%; width: 18px; height: 40px; background: var(--soil); border: 5px solid var(--navy); border-top: 0; }
+.sign::before { left: 44px; } .sign::after { right: 44px; }
+.flower { position: absolute; width: 116px; transform-origin: 50% 100%; transform: rotate(var(--r, 0deg)); transition: transform 1.4s cubic-bezier(.3,1.5,.5,1); }
+.fhead { transition: transform 1.4s cubic-bezier(.3,1.5,.5,1); }
+.flower > svg { transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+#stage:not([data-weather=""]) #beds .flower { transform: rotate(var(--bend)) scaleY(.88); }
+#stage:not([data-weather=""]) #beds .fhead { transform: rotate(calc(var(--bend) * 2.2)); }
+#stage[data-weather=wind] #beds .flower { transform: rotate(26deg) scaleY(.95); }
+#stage[data-weather=wind] #beds .flower > svg { animation: gust 1.5s ease-in-out infinite alternate; }
+
+#extra .flower { transform: scale(0); transition: transform .9s cubic-bezier(.3,1.6,.5,1) var(--pop); }
+#stage[data-phase=final] #extra .flower { transform: rotate(var(--r)) scale(var(--k)); }
+#extra { inset: 0; }
+
+/* ---------- Іскрик ---------- */
+#iskryk { left: 545px; top: 278px; width: 380px; height: 380px; transform-origin: 50% 92%; transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
+#stage[data-phase=weather] #iskryk { transform: translateX(440px); }
+#stage[data-phase=saving] #iskryk, #stage[data-phase=saved] #iskryk { transform: scale(.82); }
+#stage[data-phase=final] #iskryk { transform: translateY(20px) scale(1.12); }
+#iskryk .shadow { position: absolute; left: 22%; right: 22%; bottom: 4%; height: 26px; border-radius: 50%; background: rgba(43,34,102,.22); }
+.isk-anim { position: absolute; inset: 0; transform-origin: 50% 90%; animation: breathe 2.6s ease-in-out infinite; }
+.isk-anim img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.isk-face { opacity: 0; transition: opacity .6s; }
+.isk-face.on { opacity: 1; }
+[data-mood=angry] .isk-anim { animation: tremble .5s ease-in-out infinite; }
+[data-mood=cry] .isk-anim { animation: sob 1.8s ease-in-out infinite; }
+[data-mood=worry] .isk-anim { animation: fidget 1.4s ease-in-out infinite; }
+[data-mood=scared] .isk-anim { animation: tremble .7s ease-in-out infinite; }
+[data-mood=joy] .isk-anim { animation: hop 1.5s ease-in-out 4, breathe 2.6s ease-in-out 6s infinite; }
+[data-mood=celebrate] .isk-anim { animation: hop 1.3s ease-in-out infinite; }
+
+/* ---------- негода ---------- */
+#cloud { left: 900px; top: 8px; width: 540px; transform: translateX(1100px); opacity: 0; }
+#cloud.on { transform: none; opacity: 1; transition: transform 1.4s cubic-bezier(.2,.9,.3,1), opacity .5s; }
+#cloud.melt { transform: translate(140px,-60px) scale(1.5); opacity: 0; transition: transform 2s ease-out, opacity 1.7s; }
+#cloud > svg { animation: floaty 4s ease-in-out infinite alternate; }
+#fx { inset: 0; opacity: 0; transition: opacity 1.2s; }
+#fx.on { opacity: 1; }
+#fx > * { position: absolute; }
+.bolt { width: 120px; opacity: 0; animation: bolt 6s ease-in-out infinite; animation-delay: var(--d); }
+.glow { inset: 0; background: #C9BCFF; opacity: 0; animation: glow 6s ease-in-out infinite; }
+.drop { width: 26px; animation: fall var(--t) linear infinite; animation-delay: var(--d); }
+.puddle { width: 300px; }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 2.4s ease-out infinite; }
+.swirl { width: 480px; animation: blow var(--t) ease-in-out infinite; animation-delay: var(--d); }
+.leaf { width: 66px; animation: leaf var(--t) linear infinite; animation-delay: var(--d); }
+.band { width: 1900px; opacity: .52; animation: fog var(--t) ease-in-out infinite alternate; }
+
+#bubble { left: 48px; top: 34px; width: 860px; padding: 24px 30px 26px; background: var(--white); border: 6px solid var(--navy); border-radius: 40px; text-align: center; transform: scale(0); opacity: 0; transform-origin: 100% 20%; transition: transform .5s ease-in, opacity .4s; visibility: hidden; }
+#bubble.on { transform: none; opacity: 1; visibility: visible; transition: transform .8s cubic-bezier(.3,1.5,.5,1) .7s, opacity .3s .7s; }
+#bubble::before { content: ""; position: absolute; right: -36px; top: 96px; width: 58px; height: 58px; background: var(--white); border: 6px solid var(--navy); border-left: 0; border-bottom: 0; transform: skewY(20deg) rotate(45deg); border-radius: 0 10px 0 0; z-index: -1; }
+#bubble::after { content: ""; position: absolute; inset: 0; background: var(--white); border-radius: 33px; z-index: -1; }
+#scene { border: 5px solid var(--navy); border-radius: 32px; overflow: hidden; height: 398px; }
+#scene svg { width: 100%; height: 100%; overflow: hidden; }
+#sentence { margin-top: 14px; font-size: 52px; line-height: 1.14; font-weight: 900; text-wrap: balance; min-height: 2.28em; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- порятунок ---------- */
+#heroes { inset: 0; }
+#heroes svg { position: absolute; left: 0; top: 0; width: 1470px; height: 1080px; }
+#heroes, #labels { transition: opacity .6s; }
+.stem { fill: none; stroke-linecap: round; stroke-dasharray: 1 1.1; animation: grow 1.1s ease-out both; }
+.hhead { animation: rise 1.2s cubic-bezier(.3,1.4,.5,1) .55s both; }
+.petal { transform: rotate(var(--a)); animation: unfold 1.2s cubic-bezier(.3,1.35,.5,1) 1.1s both; }
+.bellopen { animation: openbell 1.2s cubic-bezier(.3,1.35,.5,1) 1.1s both; }
+.dome { animation: openbell 1.2s ease-out 1.1s both; }
+.halo { animation: halo 3s ease-in-out infinite alternate; }
+.instant *, .instant { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+#waves { inset: 0; }
+.wave { position: absolute; width: 500px; height: 500px; margin: -250px 0 0 -250px; border-radius: 50%; border: 46px solid rgba(255,236,150,.85); opacity: 0; animation: wave 2.4s ease-out both; animation-delay: var(--d); }
+.label { position: absolute; top: 14px; max-width: 460px; width: max-content; transform: translateX(-50%); padding: 6px 24px 8px; background: var(--yellow); border: 5px solid var(--navy); border-radius: 32px; font-size: 38px; line-height: 1.08; font-weight: 900; text-align: center; text-wrap: balance; overflow-wrap: anywhere; animation: pop .6s cubic-bezier(.3,1.6,.5,1) both; animation-delay: var(--d); }
+#labels.gone { opacity: 0; }
+
+/* ---------- написи ---------- */
+#title { left: 330px; top: 48px; width: 1110px; text-align: center; font-size: 140px; font-weight: 900; line-height: 1.05; color: var(--white); -webkit-text-stroke: 22px var(--navy); paint-order: stroke fill; transition: opacity .5s, transform .7s; }
+#stage:not([data-phase=start]) #title { opacity: 0; transform: translateY(-260px); }
+#banner { left: 40px; top: 40px; width: 1390px; padding: 18px 20px 24px; text-align: center; background: var(--yellow); border: 6px solid var(--navy); border-radius: 40px; font-size: 92px; font-weight: 900; line-height: 1.1; transform: translateY(-320px); opacity: 0; }
+#stage[data-phase=final] #banner { transform: none; opacity: 1; transition: transform .9s cubic-bezier(.3,1.4,.5,1) .4s, opacity .3s .4s; }
+#stage.wide #banner { width: 1040px; font-size: 80px; }
+
+#butterflies { inset: 0; transition: opacity .8s; }
+#stage:not([data-weather=""]) #butterflies { opacity: 0; }
+.bfly { position: absolute; width: 84px; animation: flyA var(--t) ease-in-out infinite alternate; }
+.bfly:nth-child(even) { animation-name: flyB; }
+.bfly .wing { transform-origin: 50px 40px; animation: flap .8s ease-in-out infinite alternate; }
+.bfly.more { opacity: 0; transition: opacity 1s; }
+#stage[data-phase=final] .bfly.more { opacity: 1; }
+
+#confetti { inset: 0; pointer-events: none; }
+#confetti i { position: absolute; width: 24px; height: 34px; border: 4px solid var(--navy); border-radius: 8px; animation: confetti var(--t) linear infinite; animation-delay: var(--d); }
+#confetti i:nth-child(3n) { border-radius: 50%; height: 26px; width: 26px; }
+
+/* ---------- щоденник ---------- */
+#diary { right: 26px; top: 26px; width: 410px; min-height: 330px; max-height: 1028px; padding: 16px 20px 18px; background: var(--white); border: 5px solid var(--navy); border-radius: 40px; overflow: hidden; }
+#diary h2 { font-size: 40px; font-weight: 900; line-height: 1.2; text-align: center; padding-bottom: 8px; border-bottom: 5px dashed var(--yellow); margin-bottom: 8px; }
+#diary-empty { font-size: 34px; line-height: 1.25; text-align: center; padding: 34px 10px; color: #5A5290; }
+#diary ol { list-style: none; }
+#diary li { padding: 4px 0; }
+.row { display: flex; align-items: center; gap: 8px; }
+.row > .ico { width: 78px; height: 76px; flex: none; }
+.arrow { width: 44px; flex: none; }
+.picks { display: flex; gap: 2px; }
+.picks .ico { width: 70px; height: 70px; }
+.names { display: none; font-size: 32px; line-height: 1.12; font-weight: 800; padding: 2px 0 4px; overflow-wrap: anywhere; }
+.names div { padding-left: 24px; text-indent: -24px; margin-top: 3px; }
+.names div::before { content: "•"; color: var(--coral); display: inline-block; width: 24px; text-indent: 0; }
+#diary li:last-child .names { display: block; }
+#diary li.new { animation: rowin .9s cubic-bezier(.3,1.5,.5,1) both; }
+#stage:not(.wide) .many .row > .ico { width: 64px; height: 60px; }
+#stage:not(.wide) .many .picks .ico { width: 60px; height: 60px; }
+/* фінал: широкий щоденник, усі способи з назвами */
+#stage.wide #diary { width: 770px; padding: 10px 22px; max-height: 1048px; top: 16px; }
+#stage.wide #diary h2 { margin-bottom: 2px; padding-bottom: 2px; }
+#stage.wide #diary li { padding: 3px 0; }
+#stage.wide .picks { flex-direction: column; gap: 0; min-height: 76px; justify-content: center; }
+#stage.wide .names { display: none !important; }
+.pick { display: flex; align-items: center; }
+.pick span { display: none; }
+#stage.wide .pick span { display: inline; font-size: 32px; line-height: 37px; font-weight: 800; white-space: nowrap; max-width: 540px; overflow: hidden; text-overflow: ellipsis; }
+#stage.wide .picks .ico { width: 44px; height: 37px; margin-right: 8px; }
+
+#full { left: 24px; bottom: 24px; width: 76px; height: 76px; padding: 13px; background: var(--white); border: 5px solid var(--navy); border-radius: 32px; cursor: pointer; }
+#full:hover, #full:focus-visible { background: var(--yellow); }
+.mini #full { display: none; }
+/* мініатюра в пульті: без фонових рухів, щоб не навантажувати ноутбук */
+.mini .rays, .mini #softclouds svg, .mini .flower > svg, .mini .bfly, .mini .bfly .wing, .mini #confetti i, .mini .isk-anim, .mini .drop, .mini .leaf, .mini .swirl, .mini .band, .mini .ripple, .mini #cloud > svg, .mini .halo { animation: none !important; }
+.mini .bolt { animation: none; opacity: 1; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { to { transform: translateX(90px); } }
+@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes gust { from { transform: rotate(-6deg); } to { transform: rotate(12deg); } }
+@keyframes breathe { 50% { transform: scale(1.02,.975); } }
+@keyframes tremble { 0%,100% { transform: translateX(-4px) rotate(-1deg); } 50% { transform: translateX(4px) rotate(1deg); } }
+@keyframes sob { 50% { transform: translateY(8px) scale(1.02,.95); } }
+@keyframes fidget { 0%,100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes hop { 0%,100% { transform: scale(1.05,.93); } 45% { transform: translateY(-34px) scale(.97,1.04); } }
+@keyframes floaty { from { transform: translateX(-12px); } to { transform: translateX(14px) translateY(6px); } }
+@keyframes bolt { 0% { opacity: 0; transform: translateY(-20px); } 8%,22% { opacity: 1; transform: none; } 38%,100% { opacity: 0; } }
+@keyframes glow { 0% { opacity: 0; } 10% { opacity: .2; } 34%,100% { opacity: 0; } }
+@keyframes fall { from { transform: translateY(-1150px); } to { transform: translateY(1150px); } }
+@keyframes ripple { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes blow { 0% { transform: translateX(-900px); opacity: 0; } 20%,75% { opacity: 1; } 100% { transform: translateX(1100px); opacity: 0; } }
+@keyframes leaf { 0% { transform: translate(-1300px,-60px) rotate(0); } 50% { transform: translate(0,50px) rotate(400deg); } 100% { transform: translate(1500px,-80px) rotate(800deg); } }
+@keyframes fog { from { transform: translateX(-150px); } to { transform: translateX(150px); } }
+@keyframes grow { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { transform: scale(0); } to { transform: none; } }
+@keyframes unfold { from { transform: rotate(0) scale(.6,.7); } to { transform: rotate(var(--a)); } }
+@keyframes openbell { from { transform: scale(.35,.8); } to { transform: none; } }
+@keyframes halo { from { opacity: .55; } to { opacity: 1; } }
+@keyframes wave { 0% { transform: scale(.1); opacity: 0; } 15% { opacity: .9; } 100% { transform: scale(5); opacity: 0; } }
+@keyframes pop { from { transform: translateX(-50%) scale(0); } to { transform: translateX(-50%); } }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+@keyframes flyA { 0% { transform: none; } 33% { transform: translate(130px,-80px) rotate(14deg); } 66% { transform: translate(240px,40px) rotate(-10deg); } 100% { transform: translate(90px,90px) rotate(8deg); } }
+@keyframes flyB { 0% { transform: none; } 40% { transform: translate(-150px,60px) rotate(-14deg); } 100% { transform: translate(-60px,-90px) rotate(12deg); } }
+@keyframes confetti { from { transform: translateY(-1150px) rotate(0); } to { transform: translateY(1150px) rotate(540deg); } }
+@keyframes rowin { from { transform: translateX(-120px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #stage *, #stage *::before, #stage *::after { animation: none !important; transition-property: opacity !important; transition-duration: .4s !important; transition-delay: 0s !important; }
+  .bolt { opacity: 1; }
+  .wave { display: none; }
+}

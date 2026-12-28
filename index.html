@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Негода в саду — екран гри</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="icon" href="assets/iskryk/iskryk-head-only.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/screen.css">
+</head>
+<body>
+<main id="stage" data-phase="start" data-weather="">
+  <div id="sky"></div>
+  <div id="skytint"></div>
+  <div id="sun"></div>
+  <div id="softclouds"></div>
+  <div id="rainbow"></div>
+  <div id="bank"></div>
+  <div id="hills"></div>
+  <div id="ground"></div>
+  <div id="garden">
+    <div id="extra"></div>
+    <div id="beds"></div>
+    <div id="shade"></div>
+    <div id="fx"></div>
+    <div id="heroes"></div>
+    <div id="iskryk">
+      <div class="shadow"></div>
+      <div class="isk-anim">
+        <img class="isk-face" alt="Іскрик-садівник">
+        <img class="isk-face" alt="">
+        <img class="isk-hat" src="assets/iskryk/hat.svg" alt="">
+      </div>
+    </div>
+  </div>
+  <div id="cloud"></div>
+  <div id="waves"></div>
+  <div id="butterflies"></div>
+  <section id="bubble" aria-live="polite"><div id="scene"></div><p id="sentence"></p></section>
+  <div id="labels"></div>
+  <h1 id="title"></h1>
+  <div id="confetti"></div>
+  <h2 id="banner"></h2>
+  <aside id="diary"><h2 id="diary-title"></h2><p id="diary-empty"></p><ol id="diary-list"></ol></aside>
+  <button id="full" type="button" aria-label="На весь екран" title="На весь екран">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15V6h9M25 6h9v9M34 25v9h-9M15 34H6v-9" fill="none" stroke="#2B2266" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</main>
+<script src="data.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/screen.js"></script>
+</body>
+</html>

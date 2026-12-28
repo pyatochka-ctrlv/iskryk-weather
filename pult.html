@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульт — Негода в саду</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="icon" href="assets/iskryk/iskryk-head-only.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/pult.css">
+</head>
+<body>
+<header class="card top">
+  <div class="mini" aria-hidden="true"><iframe id="mini" src="index.html?mini=1" title="Мініатюра екрана дітей" tabindex="-1"></iframe></div>
+  <div class="now">
+    <div class="line"><strong id="progress"></strong><span id="status" role="status"></span></div>
+    <p id="now-text"></p>
+    <p id="hint"></p>
+    <p id="audio-note" hidden>Щоб увімкнувся звук, клацніть один раз на екрані гри.</p>
+  </div>
+</header>
+
+<div class="cols">
+  <section class="card" aria-labelledby="h-sit">
+    <h2 id="h-sit">Ситуації</h2>
+    <ol id="situations"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-met">
+    <h2 id="h-met">Що назвали діти <small id="count"></small></h2>
+    <div id="methods"></div>
+    <form id="own" autocomplete="off">
+      <label for="own-text">Свій спосіб</label>
+      <input id="own-text" type="text" maxlength="28" placeholder="напр.: Попити води">
+      <div id="own-beds" role="radiogroup" aria-label="Грядка для свого способу"></div>
+      <button type="submit" class="btn" id="own-add">Додати</button>
+    </form>
+    <div id="own-list"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="main-actions">
+    <button type="button" class="btn blue" id="next"></button>
+    <button type="button" class="btn yellow" id="save">Рятуємо сад!</button>
+  </div>
+  <div class="more-actions">
+    <button type="button" class="btn" id="cancel">Скасувати негоду</button>
+    <button type="button" class="btn" id="back">Назад</button>
+    <button type="button" class="btn" id="final">Фінал</button>
+    <button type="button" class="btn" id="restart">Почати спочатку</button>
+    <button type="button" class="btn" id="sound" role="switch" aria-checked="false"></button>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/art.js"></script>
+<script src="js/pult.js"></script>
+</body>
+</html>
