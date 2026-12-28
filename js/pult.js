@@ -167,9 +167,12 @@
 
   /* ---------- зв'язок з екраном ---------- */
   var missed = 99;
+  // іменована вкладка: повторне натискання не створює другого екрана
+  $("open-screen").addEventListener("click", function () { window.open("index.html", "iskryk-screen"); });
   function link(blocked) {
     var ok = missed < 3;
-    $("status").textContent = ok ? "Екран підключено" : "Відкрийте екран гри";
+    $("status").textContent = ok ? "Екран підключено" : "Екран не відкрито";
+    $("open-screen").hidden = ok;
     $("status").className = ok ? "ok" : "off";
     $("audio-note").hidden = !(ok && blocked && state.sound);
   }

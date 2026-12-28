@@ -9,37 +9,40 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
 <link rel="icon" href="assets/iskryk/iskryk-head-only.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/pult.css">
+<link rel="stylesheet" href="css/pult.css?v=2">
 </head>
 <body>
-<header class="card top">
-  <div class="mini" aria-hidden="true"><iframe id="mini" src="index.html?mini=1" title="Мініатюра екрана дітей" tabindex="-1"></iframe></div>
-  <div class="now">
-    <div class="line"><strong id="progress"></strong><span id="status" role="status"></span></div>
-    <p id="now-text"></p>
-    <p id="hint"></p>
-    <p id="audio-note" hidden>Щоб увімкнувся звук, клацніть один раз на екрані гри.</p>
+<section class="card screen" aria-hidden="true">
+  <div class="mini"><iframe id="mini" src="index.html?mini=1" title="Мініатюра екрана дітей" tabindex="-1"></iframe></div>
+</section>
+
+<header class="card now">
+  <div class="line">
+    <strong id="progress"></strong>
+    <span id="status" role="status"></span>
+    <button type="button" class="btn yellow" id="open-screen">Відкрити екран гри</button>
   </div>
+  <p id="now-text"></p>
+  <p id="hint"></p>
+  <p id="audio-note" hidden>Щоб увімкнувся звук, клацніть один раз на екрані гри.</p>
 </header>
 
-<div class="cols">
-  <section class="card" aria-labelledby="h-sit">
-    <h2 id="h-sit">Ситуації</h2>
-    <ol id="situations"></ol>
-  </section>
+<section class="card sits" aria-labelledby="h-sit">
+  <h2 id="h-sit">Ситуації</h2>
+  <ol id="situations"></ol>
+</section>
 
-  <section class="card" aria-labelledby="h-met">
-    <h2 id="h-met">Що назвали діти <small id="count"></small></h2>
-    <div id="methods"></div>
-    <form id="own" autocomplete="off">
-      <label for="own-text">Свій спосіб</label>
-      <input id="own-text" type="text" maxlength="28" placeholder="напр.: Попити води">
-      <div id="own-beds" role="radiogroup" aria-label="Грядка для свого способу"></div>
-      <button type="submit" class="btn" id="own-add">Додати</button>
-    </form>
-    <div id="own-list"></div>
-  </section>
-</div>
+<section class="card mets" aria-labelledby="h-met">
+  <h2 id="h-met">Що назвали діти <small id="count"></small></h2>
+  <div id="methods"></div>
+  <form id="own" autocomplete="off">
+    <label for="own-text">Свій спосіб</label>
+    <input id="own-text" type="text" maxlength="28" placeholder="напр.: Попити води">
+    <div id="own-beds" role="radiogroup" aria-label="Грядка для свого способу"></div>
+    <button type="submit" class="btn" id="own-add">Додати</button>
+  </form>
+  <div id="own-list"></div>
+</section>
 
 <footer>
   <div class="main-actions">
@@ -57,6 +60,6 @@
 <script src="data.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/art.js"></script>
-<script src="js/pult.js"></script>
+<script src="js/pult.js?v=2"></script>
 </body>
 </html>
